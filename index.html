@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Water Quality Prediction System</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="dynamic-bg"></div>
+
+    <!-- Page 1: Landing Page -->
+    <section id="landing-page" class="view active">
+        <div class="glass-container hero-content">
+            <h1 class="glow-text">AI Water Quality <br>Prediction System</h1>
+            <p class="subtitle">Hybrid Machine Learning + Explainable AI</p>
+            <button id="btn-get-started" class="btn primary-btn glow-btn">
+                <span>Get Started <i class="fa-solid fa-arrow-right"></i></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Page 2: Input Section -->
+    <section id="input-page" class="view">
+        <div class="glass-container input-container">
+            <h2>Enter Water Parameters</h2>
+            <p>Provide sensor data to run predictive analysis</p>
+            
+            <form id="prediction-form">
+                <div class="input-group">
+                    <label for="ph"><i class="fa-solid fa-vial"></i> pH Level</label>
+                    <input type="number" step="0.1" id="ph" name="ph" required placeholder="e.g., 7.2">
+                    <small>Normal range: 6.5 - 8.5</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="turbidity"><i class="fa-solid fa-water"></i> Turbidity (NTU)</label>
+                    <input type="number" step="0.1" id="turbidity" name="turbidity" required placeholder="e.g., 3.5">
+                    <small>Normal range: < 5.0 NTU</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="do"><i class="fa-solid fa-wind"></i> Dissolved Oxygen (mg/L)</label>
+                    <input type="number" step="0.1" id="do" name="do" required placeholder="e.g., 8.0">
+                    <small>Normal range: > 6.0 mg/L</small>
+                </div>
+
+                <div class="actions">
+                    <button type="button" id="btn-back-1" class="btn secondary-btn">Back</button>
+                    <button type="submit" class="btn primary-btn glow-btn">Predict <i class="fa-solid fa-microchip"></i></button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Page 3: Dashboard Analysis -->
+    <section id="dashboard-page" class="view">
+        <div class="dashboard-header">
+            <h2>AI Analytics Dashboard</h2>
+            <button id="btn-new-prediction" class="btn secondary-btn small-btn"><i class="fa-solid fa-rotate-left"></i> New Analysis</button>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- 1. Sensor Visualization -->
+            <div class="glass-card sensors-card">
+                <h3><i class="fa-solid fa-tower-observation"></i> Live Sensor Telemetry</h3>
+                <div class="gauges-container">
+                    <div class="gauge-wrapper">
+                        <div class="circular-gauge" id="gauge-ph">
+                            <span class="gauge-value" id="val-ph">0</span>
+                        </div>
+                        <span class="gauge-label">pH</span>
+                    </div>
+                    <div class="gauge-wrapper">
+                        <div class="circular-gauge" id="gauge-turbidity">
+                            <span class="gauge-value" id="val-turbidity">0</span>
+                        </div>
+                        <span class="gauge-label">Turbidity</span>
+                    </div>
+                    <div class="gauge-wrapper">
+                        <div class="circular-gauge" id="gauge-do">
+                            <span class="gauge-value" id="val-do">0</span>
+                        </div>
+                        <span class="gauge-label">D. Oxygen</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Alert System & 3. Hybrid Result-->
+            <div class="glass-card alert-card" id="main-alert">
+                <div class="status-icon" id="status-icon">
+                    <i class="fa-solid fa-shield"></i>
+                </div>
+                <div class="status-content">
+                    <h3>Overall Prediction</h3>
+                    <h1 id="hybrid-result" class="neon-text">PROCESSING...</h1>
+                    <p id="confidence-score">Confidence Score: <span>--%</span></p>
+                    <p class="alert-msg" id="alert-msg">Evaluating sample...</p>
+                </div>
+            </div>
+
+            <!-- 2. Machine Learning Model Results -->
+            <div class="glass-card models-card">
+                <h3><i class="fa-solid fa-network-wired"></i> Ensemble Models</h3>
+                <div class="model-results">
+                    <div class="model-badge">
+                        <span class="model-name">Random Forest</span>
+                        <span class="model-status" id="rf-res">--</span>
+                    </div>
+                    <div class="model-badge">
+                        <span class="model-name">SVM Engine</span>
+                        <span class="model-status" id="svm-res">--</span>
+                    </div>
+                    <div class="model-badge">
+                        <span class="model-name">XGBoost</span>
+                        <span class="model-status" id="xgb-res">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Explainable AI (XAI) -->
+            <div class="glass-card xai-card">
+                <h3><i class="fa-solid fa-brain"></i> Explainable AI (XAI)</h3>
+                <div class="xai-content" id="xai-text">
+                    <p>Generating insights...</p>
+                </div>
+            </div>
+
+            <!-- 4. Model Comparison Graph -->
+            <div class="glass-card graph-card">
+                <h3><i class="fa-solid fa-chart-column"></i> Probability Distribution</h3>
+                <div class="chart-container">
+                    <canvas id="modelChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
